@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teddy Paradise</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#fff0f5;
+}
+
+header{
+    background:#ff69b4;
+    padding:15px;
+    text-align:center;
+    color:white;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+nav a:hover{
+    color:yellow;
+}
+
+.page{
+    display:none;
+    padding:40px;
+    text-align:center;
+}
+
+.active{
+    display:block;
+}
+
+.hero{
+    background:#ffe4e1;
+    padding:60px;
+}
+
+.btn{
+    background:#ff1493;
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.product-container{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    width:220px;
+    box-shadow:0 0 10px gray;
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    border-radius:10px;
+}
+
+.card button{
+    background:#ff69b4;
+    border:none;
+    padding:8px;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:#ff1493;
+}
+
+form input, form textarea{
+    width:250px;
+    margin:10px;
+    padding:8px;
+}
+
+footer{
+    background:#ff69b4;
+    text-align:center;
+    padding:10px;
+    color:white;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧸 Teddy Paradise</h1>
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('shop')">Shop Now</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+</header>
+
+<!-- Home Page -->
+<div id="home" class="page active">
+    <div class="hero">
+        <h2>Welcome to Teddy Paradise</h2>
+        <p>Soft • Cute • Lovable Teddy Bears</p>
+        <button class="btn" onclick="showPage('shop')">Shop Now</button>
+    </div>
+</div>
+
+<!-- Shop Page -->
+<div id="shop" class="page">
+    <h2>Our Cute Teddies</h2>
+
+    <div class="product-container">
+
+        <div class="card">
+            <img src="images/Screenshot (1).png" alt="Brown Teddy">
+            <h3>Brown Teddy</h3>
+            <p>₹499</p>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="card">
+            <img src="images/Screenshot (2).png" alt="White Teddy">
+            <h3>White Teddy</h3>
+            <p>₹599</p>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="card">
+            <img src="images/Screenshot (2).png" alt="Pink Teddy">
+            <h3>Pink Teddy</h3>
+            <p>₹699</p>
+            <button>Buy Now</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Contact Page -->
+<div id="contact" class="page">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Your Name" required><br>
+        <input type="email" placeholder="Your Email" required><br>
+        <textarea placeholder="Your Message"></textarea><br>
+        <button class="btn">Send Message</button>
+    </form>
+</div>
+
+<footer>
+    <p>©️ 2026 Teddy Paradise | Made with ❤️</p>
+</footer>
+
+<script>
+function showPage(pageId){
+    let pages=document.querySelectorAll('.page');
+    pages.forEach(function(page){
+        page.classList.remove('active');
+    });
+    document.getElementById(pageId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
